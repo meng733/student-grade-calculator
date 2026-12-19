@@ -280,6 +280,7 @@ h1 {
 
 table {
   width: 100%;
+  min-width: 360px;
   border-collapse: collapse;
   text-align: left;
 }
@@ -297,9 +298,45 @@ th {
   text-transform: uppercase;
 }
 
-td:last-child,
-th:last-child {
+td:nth-child(2),
+th:nth-child(2) {
   text-align: right;
+}
+
+.grade-badge {
+  display: inline-block;
+  min-width: 2.5rem;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.grade-a-plus,
+.grade-a {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.grade-b {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.grade-c {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.grade-d {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.grade-f {
+  background: #fee2e2;
+  color: #b91c1c;
 }
 
 .grade-summary {

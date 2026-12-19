@@ -10,17 +10,17 @@ const subjectFields = [
   { name: "Computer Science", id: "computer-science" }
 ];
 
-function getGrade(average) {
+function getGrade(score) {
   // Check from highest to lowest so each score matches exactly one grade band.
-  if (average >= 90) {
+  if (score >= 90) {
     return { grade: "A+", remark: "Excellent" };
-  } else if (average >= 85) {
+  } else if (score >= 85) {
     return { grade: "A", remark: "Very Good" };
-  } else if (average >= 75) {
+  } else if (score >= 75) {
     return { grade: "B", remark: "Good" };
-  } else if (average >= 60) {
+  } else if (score >= 60) {
     return { grade: "C", remark: "Satisfactory" };
-  } else if (average >= 50) {
+  } else if (score >= 50) {
     return { grade: "D", remark: "Pass" };
   }
 
@@ -122,10 +122,16 @@ gradeForm.addEventListener("submit", function (event) {
     const row = document.createElement("tr");
     const nameCell = document.createElement("td");
     const scoreCell = document.createElement("td");
+    const gradeCell = document.createElement("td");
+    const subjectResult = getGrade(subject.score);
+    const gradeBadge = document.createElement("span");
 
     nameCell.textContent = subject.name;
     scoreCell.textContent = subject.score.toString();
-    row.append(nameCell, scoreCell);
+    gradeBadge.className = "grade-badge grade-" + subjectResult.grade.toLowerCase().replace("+", "-plus");
+    gradeBadge.textContent = subjectResult.grade;
+    gradeCell.append(gradeBadge);
+    row.append(nameCell, scoreCell, gradeCell);
     subjectRows.append(row);
   });
 
